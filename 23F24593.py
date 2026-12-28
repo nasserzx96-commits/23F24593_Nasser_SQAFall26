@@ -2,11 +2,28 @@
 print("Supermarket Billing System")
 
 total = 0
-num_products = int(input("Enter number of products: "))
+
+while True:
+    try:
+        num_products = int(input("Enter number of products: "))
+        if num_products < 0:
+            print("Error: Number of products cannot be negative.")
+        else:
+            break
+    except ValueError:
+        print("Error: Please enter a valid number.")
 
 for i in range(num_products):
-    price = float(input("Enter product price: "))
-    total = total + price
+    while True:
+        try:
+            price = float(input("Enter product price: "))
+            if price < 0:
+                print("Error: Price cannot be negative.")
+            else:
+                total = total + price
+                break
+        except ValueError:
+            print("Error: Please enter a valid price.")
 
 if total >= 50:
     discount = total * 0.10
